@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps: [{run: "echo build-test ok"}]
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f FAIL_QUALITY ]; then echo "quality vermelho de propósito"; exit 1; fi
+          echo "quality ok"
+  mutation:
+    runs-on: ubuntu-latest
+    steps: [{run: "echo mutation ok"}]
+  clean-start:
+    runs-on: ubuntu-latest
+    steps: [{run: "echo clean-start ok"}]
+  security:
+    runs-on: ubuntu-latest
+    steps: [{run: "echo security ok"}]
